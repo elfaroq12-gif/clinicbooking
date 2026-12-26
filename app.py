@@ -185,23 +185,49 @@ st.markdown(
     """
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+    :root {
+        color-scheme: light !important;
+    }
     html, body, [class*="css"] {
         font-family: 'Cairo', sans-serif !important;
         direction: rtl;
-        color-scheme: light;
+        color-scheme: light !important;
     }
-    .stApp {
+    [data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"] {
         background-color: #f4f8f9 !important;
+        color: #102a43 !important;
+    }
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+        background-color: #f4f8f9 !important;
+        color: #102a43 !important;
+    }
+    [data-testid="stForm"], [data-testid="stExpander"], details {
+        background-color: #ffffff !important;
+        color: #102a43 !important;
+        border-color: #cbd5e1 !important;
+    }
+    details summary, [data-testid="stExpander"] summary {
+        background-color: #ffffff !important;
+        color: #102a43 !important;
+    }
+    .stTextInput label, .stSelectbox label, .stMarkdown, p, span, label {
         color: #102a43 !important;
     }
     .stTextInput label, .stSelectbox label, .stMarkdown, p {
         text-align: right;
-        color: #102a43 !important;
     }
-    .stTextInput input, .stSelectbox div[data-baseweb="select"] > div {
+    .stTextInput input, .stSelectbox div[data-baseweb="select"] > div, [data-baseweb="input"] > div {
         background-color: #ffffff !important;
         color: #102a43 !important;
         border-color: #cbd5e1 !important;
+    }
+    [data-baseweb="popover"], [data-baseweb="menu"], ul[role="listbox"], li[role="option"] {
+        background-color: #ffffff !important;
+        color: #102a43 !important;
+    }
+    li[role="option"]:hover, li[role="option"][aria-selected="true"] {
+        background-color: #e6f4f4 !important;
+        color: #0f2942 !important;
     }
     .header-box {
         background: linear-gradient(135deg, #0f2942 0%, #0d7377 100%);
@@ -259,7 +285,7 @@ st.markdown(
     .turn-badge {
         display: inline-block;
         background-color: #0d7377;
-        color: white;
+        color: white !important;
         font-size: 36px;
         font-weight: 800;
         padding: 10px 34px;
@@ -297,25 +323,25 @@ st.markdown(
     }
     .soon-tag {
         background-color: #0d7377;
-        color: white;
+        color: white !important;
         font-size: 11px;
         padding: 2px 7px;
         border-radius: 10px;
         margin-right: 6px;
     }
-    div.stButton > button {
+    div.stButton > button, [data-testid="stFormSubmitButton"] > button {
         width: 100%;
-        background-color: #0d7377;
-        color: white !important;
+        background-color: #0d7377 !important;
+        color: #ffffff !important;
         font-weight: 700;
         font-size: 17px;
         padding: 10px;
         border-radius: 10px;
         border: none;
     }
-    div.stButton > button:hover {
-        background-color: #0f2942;
-        color: white !important;
+    div.stButton > button:hover, [data-testid="stFormSubmitButton"] > button:hover {
+        background-color: #0f2942 !important;
+        color: #ffffff !important;
     }
     </style>
     """,
