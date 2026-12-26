@@ -188,10 +188,20 @@ st.markdown(
     html, body, [class*="css"] {
         font-family: 'Cairo', sans-serif !important;
         direction: rtl;
-        text-align: right;
+        color-scheme: light;
     }
     .stApp {
-        background-color: #f4f8f9;
+        background-color: #f4f8f9 !important;
+        color: #102a43 !important;
+    }
+    .stTextInput label, .stSelectbox label, .stMarkdown, p {
+        text-align: right;
+        color: #102a43 !important;
+    }
+    .stTextInput input, .stSelectbox div[data-baseweb="select"] > div {
+        background-color: #ffffff !important;
+        color: #102a43 !important;
+        border-color: #cbd5e1 !important;
     }
     .header-box {
         background: linear-gradient(135deg, #0f2942 0%, #0d7377 100%);
@@ -205,30 +215,34 @@ st.markdown(
         margin: 0;
         font-size: 28px;
         font-weight: 800;
-        color: white;
+        color: white !important;
     }
     .header-box p {
         margin: 8px 0 0 0;
         font-size: 15px;
-        color: #e2f1f2;
+        color: #e2f1f2 !important;
+        text-align: center !important;
     }
     .afya-bubble {
         background-color: #ffffff;
         border-right: 5px solid #0d7377;
-        padding: 15px 18px;
+        border-left: 5px solid #0d7377;
+        padding: 16px 20px;
         border-radius: 12px;
         box-shadow: 0 2px 8px rgba(15, 41, 66, 0.06);
         margin-bottom: 18px;
         font-size: 16px;
-        color: #102a43;
-        line-height: 1.7;
+        color: #102a43 !important;
+        line-height: 1.8;
+        text-align: center !important;
+        direction: rtl;
     }
     .hours-bar {
         background-color: #e6f4f4;
-        color: #0f2942;
+        color: #0f2942 !important;
         padding: 10px 14px;
         border-radius: 10px;
-        text-align: center;
+        text-align: center !important;
         font-weight: 700;
         margin-bottom: 18px;
         font-size: 15px;
@@ -264,10 +278,12 @@ st.markdown(
         font-weight: 700;
         color: #0f2942;
         margin-bottom: 12px;
+        text-align: center;
     }
     .soon-grid {
         display: flex;
         flex-wrap: wrap;
+        justify-content: center;
         gap: 8px;
     }
     .soon-pill {
@@ -290,7 +306,7 @@ st.markdown(
     div.stButton > button {
         width: 100%;
         background-color: #0d7377;
-        color: white;
+        color: white !important;
         font-weight: 700;
         font-size: 17px;
         padding: 10px;
@@ -299,7 +315,7 @@ st.markdown(
     }
     div.stButton > button:hover {
         background-color: #0f2942;
-        color: white;
+        color: white !important;
     }
     </style>
     """,
