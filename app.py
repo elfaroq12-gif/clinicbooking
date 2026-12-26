@@ -1,3 +1,4 @@
+import base64
 import os
 import sqlite3
 from datetime import datetime, timedelta, timezone
@@ -184,7 +185,7 @@ init_db()
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
     :root {
         color-scheme: light !important;
     }
@@ -192,6 +193,9 @@ st.markdown(
         font-family: 'Cairo', sans-serif !important;
         direction: rtl;
         color-scheme: light !important;
+    }
+    .block-container {
+        padding-top: 1.5rem !important;
     }
     [data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"] {
         background-color: #f4f8f9 !important;
@@ -229,25 +233,25 @@ st.markdown(
         background-color: #e6f4f4 !important;
         color: #0f2942 !important;
     }
-    .header-box {
-        background: linear-gradient(135deg, #0f2942 0%, #0d7377 100%);
-        color: white;
-        padding: 22px;
-        border-radius: 16px;
+    .hero-wrap {
         text-align: center;
-        margin-bottom: 18px;
+        padding: 0 0 14px 0;
     }
-    .header-box h1 {
-        margin: 0;
-        font-size: 28px;
-        font-weight: 800;
-        color: white !important;
+    .hero-img {
+        width: 100%;
+        max-width: 480px;
+        border-radius: 22px;
+        box-shadow: 0 10px 28px rgba(15, 41, 66, 0.16);
+        display: block;
+        margin: 0 auto;
     }
-    .header-box p {
-        margin: 8px 0 0 0;
-        font-size: 15px;
-        color: #e2f1f2 !important;
+    .hero-title {
+        margin: 18px 0 4px 0;
+        font-size: 40px;
+        font-weight: 900;
+        color: #0f2942 !important;
         text-align: center !important;
+        line-height: 1.3;
     }
     .afya-bubble {
         background-color: #ffffff;
@@ -348,26 +352,44 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.markdown(
-    """
-    <div class="header-box">
-        <h1>الحجز الإلكتروني للعيادات</h1>
-        <p>احجز دورك في ثواني مع عافية بدون انتظار</p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
 avatar_file = None
-for fname in ["afya.jpg", "afya.png", "afya.jpeg", "wanas.png", "wanas.jpg", "wanas.jpeg"]:
+for fname in [
+    "afya.jpg",
+    "afya.png",
+    "afya.jpeg",
+    "WhatsApp Image 2026-12-26 at 8.19.29 AM.jpg",
+    "logo.jpg",
+    "afya.jpg.webp",
+    "wanas.png",
+    "wanas.jpg",
+    "wanas.jpeg",
+]:
     if os.path.exists(fname):
         avatar_file = fname
         break
 
+img_html = ""
 if avatar_file:
-    col_l, col_c, col_r = st.columns([1, 1.4, 1])
-    with col_c:
-        st.image(avatar_file, width=240)
+    lower_name = avatar_file.lower()
+    if lower_name.endswith(".png"):
+        mime = "image/png"
+    elif lower_name.endswith(".webp"):
+        mime = "image/webp"
+    else:
+        mime = "image/jpeg"
+    with open(avatar_file, "rb") as f:
+        b64_img = base64.b64encode(f.read()).decode()
+    img_html = f'<img class="hero-img" src="data:{mime};base64,{b64_img}" alt="عافية مساعد الحجز الطبي">'
+
+st.markdown(
+    f"""
+    <div class="hero-wrap">
+        {img_html}
+        <div class="hero-title">حجز العيادات</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 st.markdown(
     """
